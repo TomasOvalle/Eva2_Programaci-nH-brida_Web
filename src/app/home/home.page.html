@@ -1,0 +1,48 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Citas
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/configuraciones']">
+        <ion-icon name="settings-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Citas</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div *ngIf="cargando" style="display: flex; justify-content: center; align-items: center; height: 50vh;">
+    <ion-spinner></ion-spinner>
+  </div>
+
+  <div *ngIf="!cargando">
+    <app-tarjeta-cita 
+      [cita]="citaAleatoria ?? undefined" 
+      [mostrarEliminar]="permitirEliminar" 
+      (onEliminar)="eliminarCita($event)"
+      (onActualizar)="actualizarCita()">
+    </app-tarjeta-cita>
+  </div>
+
+  <!--
+  <app-tarjeta-cita 
+    [cita]="citaAleatoria ?? undefined" 
+    [mostrarEliminar]="permitirEliminar" 
+    (onEliminar)="eliminarCita($event)"
+    (onActualizar)="actualizarCita()">
+  </app-tarjeta-cita>
+-->
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button [routerLink]="['/gestion-de-citas']">
+      <ion-icon name="list-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

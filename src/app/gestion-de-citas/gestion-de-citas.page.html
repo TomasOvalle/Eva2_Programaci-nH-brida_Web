@@ -1,0 +1,22 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button [routerLink]="['/home']">
+        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Gestión de citas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Gestión de citas</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <app-formulario-de-citas (onCitaAgregada)="agregarCita($event)"></app-formulario-de-citas>
+  
+  <app-lista-de-citas [citas]="todasLasCitas" (onEliminar)="eliminarCita($event)"></app-lista-de-citas>
+</ion-content>

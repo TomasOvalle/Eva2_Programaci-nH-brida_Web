@@ -1,0 +1,35 @@
+<ion-card *ngIf="cita">
+  <ion-card-header>
+    <ion-card-subtitle>Cita del día</ion-card-subtitle>
+    <ion-card-title>{{ cita.autor }}</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p class="cita-texto">"{{ cita.cita }}"</p>
+    
+    <div class="botones">
+      <ion-button 
+        fill="clear" 
+        (click)="actualizarCita()"
+        aria-label="Obtener nueva cita">
+        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+        Nueva cita
+      </ion-button>
+      
+      <ion-button 
+        *ngIf="mostrarEliminar"
+        fill="clear" 
+        color="danger"
+        (click)="eliminarCita()"
+        aria-label="Eliminar cita">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-card-content>
+</ion-card>
+
+<ion-card *ngIf="!cita">
+  <ion-card-content>
+    <p class="texto-vacio">No hay citas disponibles. Agrega algunas en la sección de gestión.</p>
+  </ion-card-content>
+</ion-card>

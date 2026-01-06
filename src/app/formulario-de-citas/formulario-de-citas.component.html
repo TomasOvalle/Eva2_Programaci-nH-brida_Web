@@ -1,0 +1,42 @@
+<ion-list lines="none">
+  <ion-item>
+    <ion-input 
+      [(ngModel)]="cita"     
+      required="required" 
+      minlength="5"
+      #fraseInput="ngModel"
+      label="Cita" 
+      placeholder="Escribe la frase de la cita" 
+      labelPlacement="stacked" />
+  </ion-item>
+  
+  <ion-item>
+    <ion-input 
+      [(ngModel)]="autor"     
+      required="required" 
+      minlength="2"
+      #autorInput="ngModel"
+      label="Autor" 
+      placeholder="Nombre del autor" 
+      labelPlacement="stacked" />
+  </ion-item>
+  
+  <ion-item>
+    <ion-button
+      [disabled]="!fraseInput.valid || !autorInput.valid" 
+      (click)="agregarCita();fraseInput.control.markAsPristine();autorInput.control.markAsPristine();fraseInput.control.markAsUntouched();autorInput.control.markAsUntouched()"
+      expand="block"
+      aria-label="Botón para agregar cita">
+      AGREGAR
+      <ion-icon slot="end" name="add-circle-outline"></ion-icon>
+    </ion-button>
+  </ion-item>
+  
+  <ion-item>
+    <ion-text 
+      [hidden]="(fraseInput.valid && autorInput.valid) || (fraseInput.pristine && autorInput.pristine)"
+      color="danger">
+      La cita debe tener al menos 5 caracteres y el autor al menos 2
+    </ion-text>
+  </ion-item>
+</ion-list>

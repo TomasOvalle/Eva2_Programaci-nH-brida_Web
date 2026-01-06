@@ -1,0 +1,21 @@
+.cita-texto {
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 20px 0;
+  text-align: center;
+  color: var(--ion-color-dark);
+}
+
+.botones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.texto-vacio {
+  text-align: center;
+  color: var(--ion-color-medium);
+  padding: 20px;
+}

@@ -1,0 +1,16 @@
+<ion-list>
+  <ion-item *ngFor="let cita of citas">
+    <ion-label>
+      <h2>{{ cita.cita }}</h2>
+      <p>— {{ cita.autor }}</p>
+    </ion-label>
+    <ion-button 
+      fill="clear" 
+      color="danger"
+      (click)="eliminarCita(cita)"
+      slot="end" 
+      aria-label="Eliminar cita">
+      <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+    </ion-button>
+  </ion-item>  
+</ion-list>
